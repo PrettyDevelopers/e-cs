@@ -155,7 +155,7 @@ componentDidMount() {
     if ((el = t.closest('[data-show]'))) { const tg = d.querySelector(el.getAttribute('data-show')); if (tg) { tg.hidden = false; const hd = el.getAttribute('data-hide'); if (hd) { const h2 = d.querySelector(hd); if (h2) h2.hidden = true; } } return; }
     if ((el = t.closest('a[href]'))) {
       const h = el.getAttribute('href') || '';
-      if (/^\/[^#.]*$/.test(h) && !el.target && !still && !el.__go && !e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) {
+      if (h && !/[:#?]/.test(h) && !/\.[a-z0-9]+$/i.test(h) && !el.target && !still && !el.__go && !e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) {
         e.preventDefault(); e.stopPropagation();
         hw.classList.remove('open'); d.body.style.overflow = ''; setMega(false);
         root.classList.add('leaving'); el.__go = true;
